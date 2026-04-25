@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FoodExpress - Premium Delivery</title>
+<meta name="description" content="Order delicious food online with FoodExpress. Fast delivery, amazing restaurants.">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+/* ===== BASE ===== */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+}
+body{
+    background:#f7f7fa;
+    color:#111;
+    overflow-x:hidden;
+}
+a{
+    text-decoration:none;
+    color:inherit;
+}
+img{
+    max-width:100%;
+    display:block;
+}
+
+/* ===== NAVBAR ===== */
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 5%;
+    background:rgba(255,255,255,0.95);
+    backdrop-filter:blur(20px);
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    z-index:1000;
+    box-shadow:0 4px 20px rgba(0,0,0,0.05);
+}
+.brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:22px;
+    font-weight:800;
+}
+.brand span{
+    color:#ff5200;
+}
+.brand-icon{
+    width:36px;
+    height:36px;
+    border-radius:10px;
+    background:rgba(255,82,0,.1);
+    color:#ff5200;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+.brand-icon svg{
+    width:20px;
+    height:20px;
+}
+.nav-links{
+    display:flex;
+    gap:24px;
+}
+.nav-links a{
+    font-weight:600;
+    color:#4b5563;
+    transition:.3s;
+}
+.nav-links a:hover{
+    color:#ff5200;
+}
+.nav-actions{
+    display:flex;
+    gap:12px;
+    align-items:center;
+}
+.btn-login{
+    padding:8px 16px;
+    font-weight:600;
+}
+.btn-signup{
+    padding:10px 20px;
+    border-radius:999px;
+    background:#ff5200;
+    color:#fff;
+    font-weight:700;
+    box-shadow:0 4px 12px rgba(255,82,0,.25);
+    transition:.3s;
+}
+.btn-signup:hover{
+    background:#e04800;
+}
+
+/* ===== HERO ===== */
+.hero{
+    position:relative;
+    width:100%;
+    min-height:100vh;
+    padding-top:80px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+.hero-video{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+.hero-overlay{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(to bottom,rgba(0,0,0,.6),rgba(0,0,0,.3),rgba(0,0,0,.8));
+}
+.hero-content{
+    position:relative;
+    z-index:2;
+    color:#fff;
+    text-align:center;
+    max-width:850px;
+    padding:20px;
+}
+.hero-content h1{
+    font-size:clamp(40px,6vw,72px);
+    font-weight:800;
+    line-height:1.1;
+    margin-bottom:16px;
+}
+.hero-content h1 span{
+    color:#ff5200;
+}
+.hero-content p{
+    font-size:clamp(18px,2.5vw,24px);
+    margin-bottom:35px;
+    color:rgba(255,255,255,.9);
+}
+
+/* SEARCH */
+.hero-search{
+    display:flex;
+    max-width:720px;
+    margin:auto;
+    background:#fff;
+    border-radius:16px;
+    padding:8px;
+    box-shadow:0 12px 40px rgba(0,0,0,.25);
+}
+.location{
+    display:flex;
+    align-items:center;
+    padding:14px 20px;
+    border-right:1px solid #eee;
+    color:#666;
+    font-weight:600;
+}
+.hero-search input{
+    flex:1;
+    border:none;
+    outline:none;
+    padding:16px 20px;
+    font-size:16px;
+}
+.hero-search button{
+    border:none;
+    background:#ff5200;
+    color:#fff;
+    padding:0 28px;
+    border-radius:12px;
+    font-weight:700;
+    cursor:pointer;
+}
+.hero-search button:hover{
+    background:#e04800;
+}
+
+/* ===== CATEGORY ===== */
+.categories-wrapper{
+    max-width:1200px;
+    margin:-70px auto 60px;
+    padding:0 20px;
+    position:relative;
+    z-index:10;
+}
+.categories{
+    background:#fff;
+    padding:35px;
+    border-radius:24px;
+    box-shadow:0 12px 40px rgba(0,0,0,.08);
+    display:flex;
+    gap:20px;
+    overflow-x:auto;
+    scrollbar-width:none;
+}
+.categories::-webkit-scrollbar{
+    display:none;
+}
+.cat-item{
+    min-width:110px;
+    text-align:center;
+    cursor:pointer;
+    transition:.3s;
+}
+.cat-img{
+    width:90px;
+    height:90px;
+    object-fit:cover;
+    border-radius:50%;
+    margin:auto;
+    border:3px solid transparent;
+    transition:.3s;
+}
+.cat-item p{
+    margin-top:12px;
+    font-weight:700;
+}
+.cat-item:hover .cat-img{
+    transform:scale(1.08);
+    border-color:#ff5200;
+}
+.cat-item:hover p{
+    color:#ff5200;
+}
+
+/* ===== FOOTER ===== */
+footer{
+    background:#0a0a0a;
+    color:#fff;
+    padding:60px 10% 30px;
+}
+.footer-grid{
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr;
+    gap:40px;
+    margin-bottom:50px;
+}
+.footer-brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:24px;
+    font-weight:800;
+    margin-bottom:15px;
+}
+.footer-brand span{
+    color:#ff5200;
+}
+.footer-brand svg{
+    width:30px;
+    height:30px;
+    color:#ff5200;
+}
+.footer-col h4{
+    margin-bottom:16px;
+}
+.footer-col a{
+    display:block;
+    color:#aaa;
+    margin-bottom:10px;
+}
+.footer-col a:hover{
+    color:#ff5200;
+}
+.footer-bottom{
+    border-top:1px solid rgba(255,255,255,.1);
+    padding-top:25px;
+    display:flex;
+    justify-content:space-between;
+    gap:20px;
+    flex-wrap:wrap;
+    color:#888;
+}
+
+/* ===== MOBILE ===== */
+@media(max-width:860px){
+    .nav-links,
+    .btn-login{
+        display:none;
+    }
+
+    .hero-search{
+        flex-direction:column;
+        background:transparent;
+        box-shadow:none;
+        gap:12px;
+        padding:0;
+    }
+
+    .location,
+    .hero-search input,
+    .hero-search button{
+        width:100%;
+        border:none;
+        border-radius:12px;
+        background:#fff;
+    }
+
+    .hero-search button{
+        padding:16px;
+        background:#ff5200;
+        color:#fff;
+    }
+
+    .footer-grid{
+        grid-template-columns:1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+
+<a href="index.html" class="brand">
+<div class="brand-icon">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M3 19h18"/>
+<path d="M12 4c-5 0-9 4.5-9 10h18c0-5.5-4-10-9-10Z"/>
+<path d="M12 4v-2"/>
+</svg>
+</div>
+Food<span>Express</span>
+</a>
+
+<div class="nav-links">
+<a href="#" style="color:#ff5200;">Home</a>
+<a href="menu.php">Menu</a>
+<a href="#">Offers</a>
+</div>
+
+<div class="nav-actions">
+<a href="login.php" class="btn-login">Login</a>
+<a href="register.php" class="btn-signup">Sign Up</a>
+</div>
+
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+
+<video autoplay muted loop playsinline class="hero-video">
+<source src="https://cdn.coverr.co/videos/coverr-making-a-burger-2729/1080p.mp4" type="video/mp4">
+</video>
+
+<div class="hero-overlay"></div>
+
+<div class="hero-content">
+<h1>Delicious Food <br> Delivered <span>Fast</span></h1>
+<p>Discover the best food & drinks in your city</p>
+
+<form class="hero-search" action="menu.php" method="get">
+<div class="location">📍 Your Location</div>
+
+<input type="text" name="search" placeholder="Search restaurant, cuisine or dish">
+
+<button type="submit">Search</button>
+</form>
+
+</div>
+</section>
+
+<!-- CATEGORY -->
+<section class="categories-wrapper">
+<div class="categories">
+
+<div class="cat-item" onclick="location.href='menu.php'">
+<img src="assets/images/burger.jpg" alt="Burger" class="cat-img">
+<p>Burgers</p>
+</div>
+
+<div class="cat-item" onclick="location.href='menu.php'">
+<img src="assets/images/pizza.jpg" alt="Pizza" class="cat-img">
+<p>Pizza</p>
+</div>
+
+<div class="cat-item" onclick="location.href='menu.php'">
+<img src="assets/images/biryani.jpg" alt="Biryani" class="cat-img">
+<p>Biryani</p>
+</div>
+
+<div class="cat-item" onclick="location.href='menu.php'">
+<img src="assets/images/pasta.jpg" alt="Pasta" class="cat-img">
+<p>Pasta</p>
+</div>
+
+<div class="cat-item" onclick="location.href='menu.php'">
+<img src="assets/images/dosa.jpg" alt="Dosa" class="cat-img">
+<p>Dosa</p>
+</div>
+
+<div class="cat-item" onclick="location.href='menu.php'">
+<img src="assets/images/icecream.jpg" alt="Desserts" class="cat-img">
+<p>Desserts</p>
+</div>
+
+<div class="cat-item" onclick="location.href='menu.php'">
+<img src="assets/images/momos.jpg" alt="Momos" class="cat-img">
+<p>Momos</p>
+</div>
+
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+
+<div class="footer-grid">
+
+<div>
+<div class="footer-brand">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M3 19h18"/>
+<path d="M12 4c-5 0-9 4.5-9 10h18c0-5.5-4-10-9-10Z"/>
+<path d="M12 4v-2"/>
+</svg>
+Food<span>Express</span>
+</div>
+
+<p style="color:#9ca3af;line-height:1.7;max-width:320px;">
+Bringing the best food from your favourite restaurants right to your doorstep.
+</p>
+</div>
+
+<div class="footer-col">
+<h4>Company</h4>
+<a href="#">About Us</a>
+<a href="#">Careers</a>
+<a href="#">Blog</a>
+<a href="feedback.php">Feedback</a>
+</div>
+
+<div class="footer-col">
+<h4>For Users</h4>
+<a href="login.php">Login</a>
+<a href="register.php">Register</a>
+<a href="#">Privacy Policy</a>
+</div>
+
+</div>
+
+<div class="footer-bottom">
+<p>© 2026 FoodExpress. All rights reserved.</p>
+<p>Made with ❤️ for food lovers</p>
+</div>
+
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+
+const items = document.querySelectorAll(".cat-item");
+
+const observer = new IntersectionObserver(entries => {
+entries.forEach(entry => {
+if(entry.isIntersecting){
+entry.target.style.opacity = "1";
+entry.target.style.transform = "translateY(0)";
+}
+});
+},{
+threshold:0.2
+});
+
+items.forEach(item => {
+item.style.opacity = "0";
+item.style.transform = "translateY(30px)";
+item.style.transition = "all .6s ease";
+observer.observe(item);
+});
+
+});
+</script>
+
+</body>
+</html>
